@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+.env
+*.log
+dependency-check-data/
+zap-reports/
+trivy-report.txt

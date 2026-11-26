@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS easytask CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE easytask;
+
+CREATE TABLE IF NOT EXISTS tasks (
+    id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title       VARCHAR(150) NOT NULL,
+    description TEXT,
+    due_date    DATE NOT NULL,
+    status      VARCHAR(20) NOT NULL DEFAULT 'EN_ATTENTE',
+    created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
