@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+    options { timestamps(); disableConcurrentBuilds() }
+    triggers { pollSCM('H/5 * * * *') }
+
+    environment {
+        DOCKERHUB_USER = 'mayssakhmili'
+        IMAGE_NAME     = "${DOCKERHUB_USER}/easytask"
+        IMAGE_TAG      = "${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Build')    { steps { sh 'mvn -B clean package -DskipTests' } }
+        stage('Tests') {
+            steps { sh 'mvn -B test' }
+            post { always { junit 'target/surefire-reports/*.xml' } }
+        }
+        stage('Docker Build') {
+            steps { sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest .' }
+        }
+    }
+}

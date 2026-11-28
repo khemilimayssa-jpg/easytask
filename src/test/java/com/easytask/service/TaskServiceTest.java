@@ -43,9 +43,7 @@ class TaskServiceTest {
     void createTask_shouldUseDefaultStatusEnAttente() {
         when(repository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
         TaskRequest request = new TaskRequest("Nouvelle tâche", "desc", LocalDate.now().plusDays(1), null);
-
         Task result = service.createTask(request);
-
         assertEquals("Nouvelle tâche", result.getTitle());
         assertEquals(TaskStatus.EN_ATTENTE, result.getStatus());
         verify(repository).save(any(Task.class));
@@ -68,9 +66,7 @@ class TaskServiceTest {
         when(repository.findById(1L)).thenReturn(Optional.of(sampleTask()));
         when(repository.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
         TaskRequest request = new TaskRequest("Titre modifié", "nouvelle desc", LocalDate.now().plusDays(5), TaskStatus.EN_COURS);
-
         Task result = service.updateTask(1L, request);
-
         assertEquals("Titre modifié", result.getTitle());
         assertEquals(TaskStatus.EN_COURS, result.getStatus());
     }
@@ -96,9 +92,7 @@ class TaskServiceTest {
         when(repository.countByStatus(TaskStatus.TERMINEE)).thenReturn(4L);
         when(repository.countByStatus(TaskStatus.EN_COURS)).thenReturn(3L);
         when(repository.countByDueDateBeforeAndStatusNot(any(LocalDate.class), eq(TaskStatus.TERMINEE))).thenReturn(2L);
-
         TaskStatistics stats = service.getStatistics();
-
         assertEquals(10, stats.total());
         assertEquals(4, stats.terminees());
         assertEquals(3, stats.enCours());
