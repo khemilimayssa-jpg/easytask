@@ -48,6 +48,17 @@ pipeline {
                 }
             }
         }
+        stage('OWASP Dependency-Check') {
+            steps {
+                withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_KEY')]) {
+                    dependencyCheck additionalArguments: "--scan ./ --format HTML --format XML --prettyPrint --nvdApiKey ${NVD_KEY}",
+                                    odcInstallation: 'DP-Check'
+                }
+                dependencyCheckPublisher pattern: '**/dependency-check-report.xml',
+                                         failedTotalCritical: 1,
+                                         unstableTotalHigh: 1
+            }
+        }
         stage('Docker Build') {
             steps { sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest .' }
         }
